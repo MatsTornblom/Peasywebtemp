@@ -1,0 +1,134 @@
+<div class="top">
+  {{> header-home}}
+  <div class="badge-row"><span class="badge" data-t="home.badge"></span></div>
+  <section class="hero">
+    <div class="hero-text">
+      <h1 data-t="hero.title"></h1>
+      <p class="hero-lead" data-t="hero.lead"></p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/kom-igang/" data-t="hero.start"></a>
+        <a class="btn btn-soft" href="/allt-om-peasy/" data-t="hero.info"></a>
+      </div>
+      <div class="checks">
+        <span><span class="tick">✓ </span><span data-t="hero.check1"></span></span>
+        <span><span class="tick">✓ </span><span data-t="hero.check2"></span></span>
+        <span><span class="tick">✓ </span><span data-t="hero.check3"></span></span>
+        <span class="try" data-t="hero.try"></span>
+      </div>
+    </div>
+    <div class="hero-spacer"></div>
+    <div class="hero-visual-d">
+      {{> hero-visual-desktop}}
+      <img class="family" src="/img/family.webp" alt="" data-t-attr="alt:hero.family_alt" width="200" height="180">
+    </div>
+    <div class="hero-visual-m">{{> hero-visual-mobile}}</div>
+  </section>
+</div>
+
+<section class="section" id="funkar">
+  <div class="cards">
+    <div class="card">
+      <img class="figure f1" src="/img/grandpa.webp" alt="" data-t-attr="alt:cards.1.alt" width="126" height="161">
+      <span class="icon-disc"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4E8A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></span>
+      <h3 data-t="cards.1.title"></h3>
+      <p data-t="cards.1.text"></p>
+    </div>
+    <div class="card">
+      <img class="figure f2" src="/img/kids-table.webp" alt="" data-t-attr="alt:cards.2.alt" width="160" height="171">
+      <span class="icon-disc"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4E8A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg></span>
+      <h3 data-t="cards.2.title"></h3>
+      <p data-t="cards.2.text"></p>
+    </div>
+    <div class="card tall">
+      <img class="figure f3" src="/img/pea-phone.webp" alt="" data-t-attr="alt:cards.3.alt" width="100" height="168">
+      <span class="icon-disc"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4E8A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path><path d="M3.5 12h4l2-3 3 6 2-3h6"></path></svg></span>
+      <h3 data-t="cards.3.title"></h3>
+      <p data-t="cards.3.text"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="historia">
+  <div class="story">
+    <div class="story-photo"><div class="slot"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6E6355" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span data-t="story.image_placeholder"></span></div></div>
+    <div class="story-text">
+      <span class="eyebrow" data-t="story.label"></span>
+      <h2 class="h2-big" data-t="story.title"></h2>
+      <span class="tag-placeholder" data-t="story.placeholder"></span>
+      <p class="quote" data-t="story.quote"></p>
+      <span class="byline" data-t="story.byline"></span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sa-gar-det-till">
+  <div class="how">
+    <div class="how-steps">
+      <span class="eyebrow" data-t="how.label"></span>
+      <h2 class="h2-big" data-t="how.title"></h2>
+      <div class="step"><span class="step-no">1</span><span class="step-body"><span class="step-title" data-t="how.1.title"></span><span class="step-text" data-t="how.1.text"></span></span></div>
+      <div class="step"><span class="step-no">2</span><span class="step-body"><span class="step-title" data-t="how.2.title"></span><span class="step-text" data-t="how.2.text"></span></span></div>
+      <div class="step"><span class="step-no">3</span><span class="step-body"><span class="step-title" data-t="how.3.title"></span><span class="step-text" data-t="how.3.text"></span></span></div>
+    </div>
+    <div class="chat-wrap">
+      <div class="chat">
+        <div class="chat-head"><img src="/img/pea-avatar.webp" alt="" width="42" height="42"><span><b data-t="chat.name"></b><small data-t="chat.role"></small></span></div>
+        <div class="msg"><img src="/img/pea-avatar.webp" alt="" width="34" height="34"><span class="bubble" data-t="chat.m1"></span></div>
+        <div class="msg me"><span class="bubble" data-t="chat.m2"></span></div>
+        <div class="msg"><img src="/img/pea-avatar.webp" alt="" width="34" height="34"><span class="bubble" data-t="chat.m3"></span></div>
+        <div class="msg"><img src="/img/pea-avatar.webp" alt="" width="34" height="34"><span class="bubble" data-t="chat.m4"></span></div>
+        <div class="chat-input" data-t="chat.input"></div>
+      </div>
+      <img class="chat-pea" src="/img/pea-guide-phone.webp" alt="" width="150" height="169">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kom-igang">
+  <div class="center">
+    <span class="eyebrow" data-t="need.label"></span>
+    <h2 class="h2-big" data-t="need.title"></h2>
+    <div class="panel">
+      <div class="needs">
+        <div class="need"><span class="tick">✓</span><span data-t="need.1"></span></div>
+        <div class="need"><span class="tick">✓</span><span data-t="need.2"></span></div>
+        <div class="need"><span class="tick">✓</span><span data-t="need.3"></span></div>
+        <div class="need"><span class="tick">✓</span><span data-t="need.4"></span></div>
+      </div>
+      <span class="only-mobile" data-t="need.only_computer"></span>
+      <div class="btn-row"><a class="btn btn-primary" href="/kom-igang/" data-t="need.start"></a></div>
+      <div class="share-box">
+        <p data-t="need.share_text"></p>
+        {{> share-button shareKey=need.share}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pris">
+  <div class="center">
+    <span class="eyebrow" data-t="price.label"></span>
+    <h2 class="h2-big" data-t="price.title"></h2>
+    <div class="panel">
+      <div class="price-line"><span class="price-amount" data-t="price.amount"></span><span class="price-per" data-t="price.per"></span></div>
+      <span class="price-year" data-t="price.year"></span>
+      <div class="ticks">
+        <span>{{> icon-tick}}<span data-t="price.1"></span></span>
+        <span>{{> icon-tick}}<span data-t="price.2"></span></span>
+        <span>{{> icon-tick}}<span data-t="price.3"></span></span>
+        <span>{{> icon-tick}}<span data-t="price.4"></span></span>
+      </div>
+      <div class="price-actions"><a class="btn btn-primary" href="/kom-igang/" data-t="price.start"></a><a href="#fragor" data-t="price.questions"></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="fragor">
+  <div class="faq">
+    <span class="eyebrow" data-t="faq.label"></span>
+    <h2 data-t="faq.title"></h2>
+    {{faq}}
+  </div>
+</section>
+
+{{> footer footerClass=}}

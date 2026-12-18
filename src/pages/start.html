@@ -1,0 +1,51 @@
+{{> header-sub}}
+<main>
+<section class="page">
+  <div class="wrap">
+    <h1 class="h1" data-t="start.h1"></h1>
+    <p class="lede strong" data-t="start.lead1"></p>
+    <p class="lede soft" data-t="start.lead2"></p>
+  </div>
+</section>
+<section class="page tight">
+  <div class="wrap go">
+    <img class="pea" src="/img/pea-laptop.webp" alt="" data-t-attr="alt:start.pea_alt" width="240" height="263">
+    <span data-t="start.ready"></span>
+    <a class="btn btn-primary" href="https://app.peasyphone.com/install" data-t="start.button"></a>
+  </div>
+</section>
+<section class="sub" style="padding-top: 64px">
+  <div class="wrap" style="gap: 22px">
+    <h2 class="h2" data-t="start.need.title"></h2>
+    <div class="needs" style="gap: 10px">
+      <div class="need"><span class="tick">✓</span><span data-t="start.need.1"></span></div>
+      <div class="need"><span class="tick">✓</span><span data-t="start.need.2"></span></div>
+      <div class="need"><span class="tick">✓</span><span data-t="start.need.3"></span></div>
+      <div class="need"><span class="tick">✓</span><span data-t="start.need.4"></span></div>
+    </div>
+  </div>
+</section>
+<section class="sub" style="padding-top: 56px">
+  <div class="wrap"><div class="share-card">
+    <p data-t="start.share.text"></p>
+    {{> share-button shareKey=start.share.button}}
+  </div></div>
+</section>
+<section class="sub loose">
+  <div class="wrap" style="gap: 22px">
+    <h2 class="h2" data-t="start.video.title"></h2>
+    <div class="video" data-picture-slot>
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#6E6355" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"></rect><path d="M10 9.5v5l4.5-2.5z"></path></svg>
+      <span class="l" data-t="start.video.label"></span>
+      <span class="ph" data-t="start.video.placeholder"></span>
+    </div>
+  </div>
+</section>
+<section class="sub loose page-end">
+  <div class="wrap" style="gap: 22px">
+    <h2 class="h2" data-t="start.know.title"></h2>
+    <div class="rows">{{rows start.know 5}}</div>
+  </div>
+</section>
+</main>
+{{> footer footerClass=compact}}

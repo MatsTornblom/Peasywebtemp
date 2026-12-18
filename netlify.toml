@@ -1,0 +1,30 @@
+# Third Netlify site: the public website (www.peasyphone.com), static, no dependencies.
+# In its settings: Base directory = apps/site (and no Package directory), so Netlify reads THIS file
+# instead of the root netlify.toml, which builds the portal. Paths below are relative to apps/site.
+[build]
+  command = "node build.mjs"
+  publish = "dist"
+  # Build only when something this site uses has changed (docs/backlog.md, "Netlify: build only what
+  # changed"). Exit code 0 skips the build, 1 builds. Build also when the cached and the new commit are
+  # the same (first build or cleared cache), otherwise nothing would ever be built then.
+  ignore = '[ "$CACHED_COMMIT_REF" != "$COMMIT_REF" ] && git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- . ../../package.json ../../pnpm-lock.yaml ../../pnpm-workspace.yaml'
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

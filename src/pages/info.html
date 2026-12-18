@@ -1,0 +1,33 @@
+{{> header-sub}}
+<main>
+<section class="page">
+  <div class="wrap">
+    <h1 class="h1" data-t="info.h1"></h1>
+    <p class="lede strong" data-t="info.lead1"></p>
+    <p class="lede soft" data-t="info.lead2"></p>
+  </div>
+</section>
+<section class="sub"><div class="wrap">
+  <h2 class="h2" data-t="info.can.title"></h2>
+  <div class="grid c3">{{tiles info.can 3}}</div>
+</div></section>
+<section class="sub"><div class="wrap">
+  <h2 class="h2" data-t="info.fn.title"></h2>
+  <div class="grid c2">
+    {{functions info.fn 6}}
+    <div class="tile gap14"><span class="fn" data-t="info.more.t"></span><span class="d" data-t="info.more.d"></span></div>
+  </div>
+</div></section>
+<section class="sub"><div class="wrap"><h2 class="h2" data-t="info.know.title"></h2><div class="rows">{{rows info.know 4}}</div></div></section>
+<section class="sub"><div class="wrap"><h2 class="h2" data-t="info.my.title"></h2><div class="rows">{{rows info.my 3}}</div></div></section>
+<section class="sub"><div class="wrap"><h2 class="h2" data-t="info.tech.title"></h2><div class="rows">{{rows info.tech 4}}</div></div></section>
+<section class="sub"><div class="wrap"><h2 class="h2" data-t="info.inst.title"></h2><div class="rows">{{rows info.inst 8}}</div></div></section>
+<section class="sub page-end">
+  <div class="cta">
+    <span class="t" data-t="info.cta.title"></span>
+    <span class="d" data-t="info.cta.text"></span>
+    <a class="btn btn-primary" href="https://app.peasyphone.com/install" data-t="info.cta.button"></a>
+  </div>
+</section>
+</main>
+{{> footer footerClass=compact}}
