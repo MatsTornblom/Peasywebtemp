@@ -18,10 +18,12 @@ node build.mjs --serve   # build, serve http://localhost:4173, rebuild on change
 | `netlify.toml` | Own Netlify site (base directory `apps/site`), builds only when this site changed |
 
 **New language:** add `src/lang/<code>.json` with `"_meta": {"code": "...", "name": "..."}` and the keys
-you have. Missing keys fall back to Swedish; the build lists them. The picker and detection pick it up by themselves.
+you have. Missing keys fall back to English (and English to Swedish); the build lists them. The picker and detection pick it up by themselves.
 
-The choice is saved in `localStorage` (`peasy.lang`) and, on `*.peasyphone.com`, in a cookie of the same name
-for the whole domain so that app.peasyphone.com can read it. Say so in the privacy policy (section 10).
+The choice is saved in `localStorage` (`peasy.lang`) only when the visitor picks a language; nothing is saved from
+the browser's language and the site sets no cookie. Links to `app.peasyphone.com` get `?lang=<code>` once a language
+has been chosen. English is the fallback language (unknown browser language, missing keys); Swedish is used when the
+browser says Swedish.
 
 Placeholders that must be replaced before publishing: the story text and the picture (`story.*`), the video
 (`start.video.*`), and `[fylls i]`, `[postadress]`, `[datum]`, `[region, kontrolleras]`, `[antal]` in

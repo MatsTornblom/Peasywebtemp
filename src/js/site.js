@@ -1,6 +1,5 @@
 // Language choice and the share button. The pages are built in Swedish (the default language);
-// another language is fetched as /lang/<code>.json and swapped in. Keys missing from a language
-// keep their Swedish text.
+// another language is fetched as /lang/<code>.json and swapped in. English is the fallback language.
 (function () {
   "use strict";
   var DEFAULT = "sv";
@@ -9,43 +8,51 @@
   var texts = {};
   var languages = [{ code: DEFAULT, name: "Svenska" }];
 
+  // The choice is kept only in localStorage, and only when the visitor picks a language in the picker.
+  // Nothing is saved from the browser's language, and the site sets no cookie.
   function readStored() {
     try { return localStorage.getItem(STORE); } catch (e) { return null; }
   }
   function store(code) {
     try { localStorage.setItem(STORE, code); } catch (e) { /* private mode: the choice just isn't kept */ }
-    // The same choice should follow to app.peasyphone.com, so it is also kept for the whole domain.
-    if (/(^|\.)peasyphone\.com$/.test(location.hostname)) {
-      document.cookie = STORE + "=" + code + "; domain=.peasyphone.com; path=/; max-age=31536000; SameSite=Lax; Secure";
-    }
   }
+  // Swedish if the stored choice or the browser says so; English when the language is unknown or has no file.
   function pickLanguage() {
     var codes = languages.map(function (l) { return l.code; });
     var stored = readStored();
     if (stored && codes.indexOf(stored) >= 0) return stored;
-    var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || DEFAULT];
+    var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || FALLBACK];
     for (var i = 0; i < wanted.length; i++) {
       var primary = String(wanted[i]).toLowerCase().split("-")[0];
       if (codes.indexOf(primary) >= 0) return primary;
     }
-    return DEFAULT;
+    return codes.indexOf(FALLBACK) >= 0 ? FALLBACK : DEFAULT;
+  }
+
+  // Links to the app carry the chosen language, but only when the visitor has chosen one.
+  function updateAppLinks() {
+    var chosen = readStored();
+    document.querySelectorAll('a[href^="https://app.peasyphone.com"]').forEach(function (a) {
+      if (!a.dataset.base) a.dataset.base = a.getAttribute("href");
+      var ok = chosen && languages.some(function (l) { return l.code === chosen; });
+      a.setAttribute("href", ok ? a.dataset.base + (a.dataset.base.indexOf("?") < 0 ? "?" : "&") + "lang=" + encodeURIComponent(chosen) : a.dataset.base);
+    });
   }
 
   function fetchJson(url) {
     return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); });
   }
 
-  // The privacy policy and the terms are only reviewed in Swedish and English. Every other language
-  // shows the English text for them (not the Swedish), and the element is marked lang="en".
-  var LEGAL = /^(privacy|terms|legal)\./;
-  var LEGAL_FALLBACK = "en";
+  // Keys missing from a language fall back to English. Keys missing there keep the Swedish text of the page.
+  // Elements showing English because of the fallback are marked lang="en".
+  var FALLBACK = "en";
 
   function load(code) {
     var main = fetchJson("/lang/" + code + ".json");
-    if (code === DEFAULT || code === LEGAL_FALLBACK) return main.then(function (d) { return { data: d, fallback: {} }; });
-    return Promise.all([main, fetchJson("/lang/" + LEGAL_FALLBACK + ".json")]).then(function (r) {
+    if (code === DEFAULT || code === FALLBACK) return main.then(function (d) { return { data: d, fallback: {} }; });
+    return Promise.all([main, fetchJson("/lang/" + FALLBACK + ".json")]).then(function (r) {
       var fallback = {};
-      Object.keys(r[1]).forEach(function (k) { if (LEGAL.test(k) && !(k in r[0])) fallback[k] = r[1][k]; });
+      Object.keys(r[1]).forEach(function (k) { if (!(k in r[0])) fallback[k] = r[1][k]; });
       return { data: r[0], fallback: fallback };
     });
   }
@@ -61,7 +68,7 @@
         var key = el.getAttribute("data-t");
         var v = texts[key];
         if (typeof v === "string") el.innerHTML = v;
-        if (key in fallback) el.setAttribute("lang", LEGAL_FALLBACK); else el.removeAttribute("lang");
+        if (key in fallback) el.setAttribute("lang", FALLBACK); else el.removeAttribute("lang");
       });
       document.querySelectorAll("[data-t-attr]").forEach(function (el) {
         el.getAttribute("data-t-attr").split(";").forEach(function (pair) {
@@ -95,6 +102,7 @@
       var item = e.target.closest(".lang-item");
       if (!item) return;
       store(item.dataset.code);
+      updateAppLinks();
       apply(item.dataset.code).then(close);
     });
   }
@@ -124,6 +132,7 @@
   setupShare();
   fetchJson("/lang/index.json").then(function (list) {
     languages = list;
+    updateAppLinks();
     var code = pickLanguage();
     if (code !== DEFAULT) return apply(code);
   }).catch(function () { /* offline or file missing: the Swedish page stays */ });
