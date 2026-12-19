@@ -1,7 +1,9 @@
 # Public website (www.peasyphone.com)
 
-Static site, no dependencies. Design: the Claude Design canvas "Peasyphone landningssida"
-(see `docs/website-handoff.md`). Installation and My Peasy stay on `app.peasyphone.com`.
+Static site, no dependencies, in its own repository. Design: the Claude Design canvas "Peasyphone landningssida"
+(see `docs/website-handoff.md`). Installation and My Peasy stay on `app.peasyphone.com` and live in the
+platform repository (`Isak2004/peasyphone`, normally checked out next to this one as `../peasyphone`).
+Read `CLAUDE.md` first.
 
 ```
 node build.mjs           # build into dist/
@@ -15,7 +17,9 @@ node build.mjs --serve   # build, serve http://localhost:4173, rebuild on change
 | `src/lang/<code>.json` | **All texts**, one file per language. `sv` is the default and the source of truth |
 | `src/css/site.css` | Design values from the canvas; the media query at the end is the phone layout |
 | `src/js/site.js` | Language choice (browser language, saved choice) and the share button |
-| `netlify.toml` | Own Netlify site (base directory `apps/site`), builds only when this site changed |
+| `netlify.toml` | Netlify settings for this repo (one site: www.peasyphone.com) |
+| `brand/` | Logo files (sources); the site uses scaled copies in `src/img/` |
+| `docs/` | `website-handoff.md`: pages, link map, language rules, placeholders |
 
 **New language:** add `src/lang/<code>.json` with `"_meta": {"code": "...", "name": "..."}` and the keys
 you have. Missing keys fall back to English (and English to Swedish); the build lists them. The picker and detection pick it up by themselves.
