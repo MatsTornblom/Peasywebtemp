@@ -130,7 +130,8 @@ function build() {
     const { _meta, ...rest } = data;
     writeFileSync(join(dist, "lang", `${code}.json`), JSON.stringify(rest));
     if (code !== DEFAULT_LANG) {
-      const missing = Object.keys(text).filter((k) => !k.startsWith("_") && !(k in data));
+      // privacy.*, terms.* and legal.* fall back to English in every language but Swedish (see site.js).
+      const missing = Object.keys(text).filter((k) => !k.startsWith("_") && !(k in data) && !/^(privacy|terms|legal)\./.test(k));
       if (missing.length) console.warn(`[${code}] ${missing.length} keys fall back to ${DEFAULT_LANG}: ${missing.slice(0, 5).join(", ")}${missing.length > 5 ? ", …" : ""}`);
     }
   }

@@ -35,15 +35,33 @@
     return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); });
   }
 
+  // The privacy policy and the terms are only reviewed in Swedish and English. Every other language
+  // shows the English text for them (not the Swedish), and the element is marked lang="en".
+  var LEGAL = /^(privacy|terms|legal)\./;
+  var LEGAL_FALLBACK = "en";
+
+  function load(code) {
+    var main = fetchJson("/lang/" + code + ".json");
+    if (code === DEFAULT || code === LEGAL_FALLBACK) return main.then(function (d) { return { data: d, fallback: {} }; });
+    return Promise.all([main, fetchJson("/lang/" + LEGAL_FALLBACK + ".json")]).then(function (r) {
+      var fallback = {};
+      Object.keys(r[1]).forEach(function (k) { if (LEGAL.test(k) && !(k in r[0])) fallback[k] = r[1][k]; });
+      return { data: r[0], fallback: fallback };
+    });
+  }
+
   function apply(code) {
-    return fetchJson("/lang/" + code + ".json").then(function (data) {
-      texts = data;
+    return load(code).then(function (loaded) {
+      var fallback = loaded.fallback;
+      texts = Object.assign({}, loaded.data, fallback);
       current = code;
       var name = (languages.filter(function (l) { return l.code === code; })[0] || {}).name || code;
       document.documentElement.lang = code;
       document.querySelectorAll("[data-t]").forEach(function (el) {
-        var v = texts[el.getAttribute("data-t")];
+        var key = el.getAttribute("data-t");
+        var v = texts[key];
         if (typeof v === "string") el.innerHTML = v;
+        if (key in fallback) el.setAttribute("lang", LEGAL_FALLBACK); else el.removeAttribute("lang");
       });
       document.querySelectorAll("[data-t-attr]").forEach(function (el) {
         el.getAttribute("data-t-attr").split(";").forEach(function (pair) {
