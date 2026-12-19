@@ -1,0 +1,28 @@
+/* Peasyphone design values. One source for the website and the web app.
+   Colors, fonts and the soft "raised" and "pressed" shadows. Change them HERE (packages/design in
+   Isak2004/peasyphone); the website takes a checked copy (see README.md, "Using it"). */
+
+:root {
+  --bg: #F7F4EF;
+  --ink: #3B3328;
+  --muted: #6E6355;
+  --green: #4E8A24;
+  --green-dark: #3A701C;
+  --coral: #FF7A59;
+  --line: #E4DDD2;
+  --shade: #DDD7CC;
+  --highlight: #FFFFFF;
+  --placeholder: #FFF0B8;
+  --white: #FFFFFF;
+  --serif: Fraunces, Georgia, serif;
+  --sans: Figtree, Arial, sans-serif;
+
+  --raise-5: 5px 5px 10px var(--shade), -5px -5px 10px var(--highlight);
+  --raise-6: 6px 6px 12px var(--shade), -6px -6px 12px var(--highlight);
+  --raise-8: 8px 8px 16px var(--shade), -8px -8px 16px var(--highlight);
+  --raise-14: 14px 14px 28px var(--shade), -14px -14px 28px var(--highlight);
+  --raise-16: 16px 16px 32px var(--shade), -16px -16px 32px var(--highlight);
+  --inset-3: inset 3px 3px 6px var(--shade), inset -3px -3px 6px var(--highlight);
+  --inset-4: inset 4px 4px 9px var(--shade), inset -4px -4px 9px var(--highlight);
+  --inset-5: inset 5px 5px 10px var(--shade), inset -5px -5px 10px var(--highlight);
+}

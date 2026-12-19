@@ -38,8 +38,14 @@ phone. "Anhörig" is never the reader. Fixed terms: My Peasy, Pea, "emergency nu
 - Sections: small green label, centred heading outside the card, then the card.
 - Buttons: 16 px text and `12px 22px` padding; header buttons 14 px.
 - The top of the start page fills the first screen, so the cards start below the fold.
-- Do not invent new colors, button styles or card styles. If something is missing, add it to `src/css/site.css` the way
-  the existing ones are written, and tell the product owner so the app can follow.
+- Colors, fonts, shadows, buttons (`.btn`, `.btn-primary`, `.btn-soft`), `.pill`, `.badge`, `.eyebrow` and `.card` come
+  from the shared design: `src/css/design/tokens.css` and `components.css`. **Never edit those two files.** They are a
+  copy of `../peasyphone/packages/design/src/` and the build fails if they differ from `design.lock.json`. To change
+  the look: change the original there (and look at its `kitchen-sink.html`), commit it there, then run
+  `node scripts/sync-design.mjs` here, check the site, and commit the copy. `node scripts/check-design.mjs --source`
+  tells you if the original has moved on.
+- Do not invent new colors, button styles or card styles. What is only about this site's layout goes in
+  `src/css/site.css`; anything that should look the same in the app goes in the shared design first.
 
 ## Texts that must match the platform
 
@@ -57,7 +63,6 @@ These are stated here and in the platform repo. If one changes, check `../peasyp
 
 ## Not done yet
 
-- The shared design (colors, buttons, cards) between the site and the app has no single source yet. Until it has, treat
-  `src/css/site.css` as the reference and keep the portal's look aligned by hand.
+- The web app (`../peasyphone/apps/portal`) does not use the shared design yet (see the platform repo's backlog).
 - Placeholders to replace before publishing are listed in `README.md` and `docs/website-handoff.md`.
 - Netlify is not connected; nothing here has been published.

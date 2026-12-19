@@ -15,7 +15,8 @@ node build.mjs --serve   # build, serve http://localhost:4173, rebuild on change
 | `src/pages/*.html` | One template per page. Every text is `data-t="key"` (attributes: `data-t-attr="alt:key"`) |
 | `src/partials/` | Header, footer, language picker, the two hero phone mock-ups |
 | `src/lang/<code>.json` | **All texts**, one file per language. `sv` is the default and the source of truth |
-| `src/css/site.css` | Design values from the canvas; the media query at the end is the phone layout |
+| `src/css/design/` | **A copy, never edited:** colors, fonts, shadows, buttons, cards from `../peasyphone/packages/design`. `design.lock.json` records where it came from; `node scripts/sync-design.mjs` updates it, `node scripts/check-design.mjs [--source]` checks it (the build runs the check) |
+| `src/css/site.css` | This site's own layout; the media query at the end is the phone layout |
 | `src/js/site.js` | Language choice (browser language, saved choice) and the share button |
 | `netlify.toml` | Netlify settings for this repo (one site: www.peasyphone.com) |
 | `brand/` | Logo files (sources); the site uses scaled copies in `src/img/` |

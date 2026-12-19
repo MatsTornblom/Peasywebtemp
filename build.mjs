@@ -9,11 +9,15 @@
 // A new language is one new file src/lang/<code>.json (with "_meta": {code, name}); nothing else changes.
 
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, watch, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
 import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
+
+// The shared design is a checked copy (src/css/design/): stop the build if it was edited by hand.
+execFileSync(process.execPath, [join(root, "scripts", "check-design.mjs")], { stdio: "inherit" });
 const src = join(root, "src");
 const dist = join(root, "dist");
 const DEFAULT_LANG = "sv";
