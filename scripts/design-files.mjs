@@ -11,6 +11,7 @@ export const lockPath = join(root, "design.lock.json");
 // The original lives in the platform repository, normally checked out next to this one.
 export const sourceDir = join(root, "..", "peasyphone", "packages", "design", "src");
 
-export const sha = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
+// Line endings are ignored: Git on Windows may check the files out with CRLF.
+export const sha = (file) => createHash("sha256").update(readFileSync(file, "utf8").replace(/\r\n/g, "\n")).digest("hex");
 export const hasSource = () => FILES.every((f) => existsSync(join(sourceDir, f)));
 export const readLock = () => (existsSync(lockPath) ? JSON.parse(readFileSync(lockPath, "utf8")) : null);
