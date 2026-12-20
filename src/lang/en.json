@@ -2,7 +2,8 @@
   "_meta": {
     "code": "en",
     "name": "English",
-    "locale": "en"
+    "locale": "en-US",
+    "slugs": {"home": "", "info": "all-about-peasy", "start": "get-started", "privacy": "privacy", "terms": "terms"}
   },
   "nav.how": "How it works",
   "nav.story": "Our story",
@@ -19,8 +20,8 @@
   "footer.privacy": "Privacy",
   "footer.terms": "Terms",
   "logo.alt": "peasyphone",
-  "home.title": "Peasyphone – mobile made peasy",
-  "home.description": "Peasyphone makes an ordinary Android phone super simple for your relative with dementia or another cognitive impairment. You set it up remotely.",
+  "home.title": "Peasyphone – a simple phone for people with dementia",
+  "home.description": "Peasyphone turns an ordinary Android phone into a simple call-only phone for a relative with dementia. You set it up remotely, from your own phone or computer.",
   "home.badge": "If your relative has a cognitive impairment",
   "hero.title": "Mobile - made <span class=\"accent\">p</span>easy",
   "hero.lead": "Peasyphone makes your relative's ordinary Android phone super simple. No menus, just big icons and the faces of the people closest to them. You adapt it to your relative's abilities, remotely, and can check that everything works.",

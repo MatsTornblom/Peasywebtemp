@@ -41,9 +41,13 @@ and the detection pick it up by themselves. Which languages to launch with is op
 Decided 2026-12-19:
 - English is the fallback: an unknown browser language gets English, and a key missing in a language falls
   back to English. Swedish is used when the browser says Swedish.
+- Changed 2026-12-20 (SEO): each language is its own set of pages (English `/`, Swedish `/sv/`) instead of swapping
+  texts in the browser, with `hreflang`, Open Graph, JSON-LD and a sitemap with translations. The page addresses
+  above (`/allt-om-peasy/` and so on) are now `/sv/allt-om-peasy/`; the English ones are `/all-about-peasy/`,
+  `/get-started/`, `/privacy/`, `/terms/`.
 - The site sets **no cookie** and shows no cookie banner. The choice is stored in `localStorage` (`peasy.lang`)
   only when the visitor picks a language, never automatically from the browser's language.
-- Links to `app.peasyphone.com` get `?lang=<code>` after a choice, so the app can read it and later save it on
+- Links to `app.peasyphone.com` get `?lang=<code>` of the page they are on, so the app can read it and later save it on
   the account (not built in the app).
 - The legal pages show the English text for every language except Swedish.
 - The English file was edited by a strong model on 2026-12-19 (American spelling, "your relative"). The

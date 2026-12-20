@@ -21,7 +21,10 @@ the canvas and the site differ, ask the product owner which one is right.
 - No cookie and no cookie banner. The language choice is saved in `localStorage` only when the visitor picks a language
   (never automatically from the browser). No analytics, ads, external scripts, embedded video or web fonts from other
   hosts. Adding any of those reopens the cookie question: ask first.
-- English is the fallback language. The legal pages (`privacy.*`, `terms.*`) are drafts that no lawyer has read:
+- English is the fallback language and lives at `/`; every other language has its own pages under `/<code>/`
+  (see README, "Languages and URLs"). Do not go back to swapping texts in the browser: search engines must get the
+  right language in the HTML. Title and description of each page are SEO texts: keep the words people search for
+  (simple phone, dementia). The legal pages (`privacy.*`, `terms.*`) are drafts that no lawyer has read:
   do not change their meaning, and keep the draft notice until the product owner says otherwise.
 - A push to `main` deploys the site (once Netlify is connected). Commit as you like, but push on purpose.
 

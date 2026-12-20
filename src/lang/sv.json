@@ -2,7 +2,8 @@
   "_meta": {
     "code": "sv",
     "name": "Svenska",
-    "locale": "sv-SE"
+    "locale": "sv-SE",
+    "slugs": {"home": "", "info": "allt-om-peasy", "start": "kom-igang", "privacy": "integritet", "terms": "villkor"}
   },
   "nav.how": "Så funkar det",
   "nav.story": "Vår historia",
@@ -19,8 +20,8 @@
   "footer.privacy": "Integritet",
   "footer.terms": "Villkor",
   "logo.alt": "peasyphone",
-  "home.title": "Peasyphone – mobil gjord peasy",
-  "home.description": "Peasyphone gör en vanlig Android-telefon superenkel för en anhörig med demens eller annan kognitionsnedsättning. Du ställer in den på distans.",
+  "home.title": "Peasyphone – en enkel mobil för personer med demens",
+  "home.description": "Peasyphone gör en vanlig Android-telefon till en enkel ringtelefon för en anhörig med demens. Du ställer in den på distans, från din egen mobil eller dator.",
   "home.badge": "För dig med anhörig med kognitionsnedsättning",
   "hero.title": "Mobil - gjord <span class=\"accent\">p</span>easy",
   "hero.lead": "Peasyphone gör din anhöriges vanliga Android-telefon superenkel. Inga menyer, bara ansiktena på de närmaste och stora ikoner. Du anpassar den efter din anhöriges förmåga, på distans, och ser att allt fungerar.",

@@ -6,8 +6,8 @@
       <h1 data-t="hero.title"></h1>
       <p class="hero-lead" data-t="hero.lead"></p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="/kom-igang/" data-t="hero.start"></a>
-        <a class="btn btn-soft" href="/allt-om-peasy/" data-t="hero.info"></a>
+        <a class="btn btn-primary" href="{{p:start}}" data-t="hero.start"></a>
+        <a class="btn btn-soft" href="{{p:info}}" data-t="hero.info"></a>
       </div>
       <div class="checks">
         <span><span class="tick">✓ </span><span data-t="hero.check1"></span></span>
@@ -96,7 +96,7 @@
         <div class="need"><span class="tick">✓</span><span data-t="need.4"></span></div>
       </div>
       <span class="only-mobile" data-t="need.only_computer"></span>
-      <div class="btn-row"><a class="btn btn-primary" href="/kom-igang/" data-t="need.start"></a></div>
+      <div class="btn-row"><a class="btn btn-primary" href="{{p:start}}" data-t="need.start"></a></div>
       <div class="share-box">
         <p data-t="need.share_text"></p>
         {{> share-button shareKey=need.share}}
@@ -118,7 +118,7 @@
         <span>{{> icon-tick}}<span data-t="price.3"></span></span>
         <span>{{> icon-tick}}<span data-t="price.4"></span></span>
       </div>
-      <div class="price-actions"><a class="btn btn-primary" href="/kom-igang/" data-t="price.start"></a><a href="#fragor" data-t="price.questions"></a></div>
+      <div class="price-actions"><a class="btn btn-primary" href="{{p:start}}" data-t="price.start"></a><a href="#fragor" data-t="price.questions"></a></div>
     </div>
   </div>
 </section>

@@ -39,6 +39,7 @@ h1, h2, h3, p { margin: 0; }
 .lang-head { display: none; }
 .lang-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(7, auto); grid-auto-flow: column; gap: 4px 12px; }
 .lang-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 46px; padding: 0 14px; border: 0; border-radius: 14px; background: none; font: 600 17px var(--sans); color: var(--ink); text-align: left; cursor: pointer; }
+a.lang-item { text-decoration: none; color: inherit; }
 .lang-item:hover { background: #EFEAE0; }
 .lang-item[aria-current="true"] { background: #E9F0DF; font-weight: 700; }
 .lang-item[aria-current="true"]::after { content: "✓"; color: var(--green); font-weight: 700; }

@@ -7,6 +7,23 @@
 <meta name="description" content="{{description}}">
 <meta name="theme-color" content="#F7F4EF">
 <link rel="canonical" href="{{canonical}}">
+{{seo}}
+<script>
+// A first-time visitor whose browser prefers a language we have, and who has not picked one, is sent to it.
+// Nothing is stored here; the choice is stored only when the visitor picks a language in the picker.
+(function () {
+  try {
+    if (document.documentElement.lang !== "en" || localStorage.getItem("peasy.lang")) return;
+    var want = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < want.length; i++) {
+      var code = String(want[i]).toLowerCase().split("-")[0];
+      if (code === "en") return;
+      var link = document.querySelector('link[rel="alternate"][hreflang="' + code + '"]');
+      if (link) { location.replace(new URL(link.href).pathname + location.hash); return; }
+    }
+  } catch (e) { /* stay on this page */ }
+})();
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,7 +33,7 @@
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/site.js" defer></script>
 </head>
-<body data-title-key="{{titleKey}}" data-description-key="{{descriptionKey}}">
+<body>
 {{body}}
 </body>
 </html>
