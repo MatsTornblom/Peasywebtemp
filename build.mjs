@@ -58,6 +58,7 @@ function build() {
   const langs = loadLanguages();
   const codes = Object.keys(langs);
   const used = new Set();
+  const faqCount = Object.keys(langs[ROOT_LANG]).filter((k) => /^faq\.\d+\.q$/.test(k)).length;
 
   // Where a page lives in a language: English at "/", every other language under "/<code>/".
   const slugsOf = (code) => ({ ...langs[ROOT_LANG]._meta.slugs, ...(langs[code]._meta.slugs ?? {}) });
@@ -73,7 +74,7 @@ function build() {
   // Repeated blocks, written once here so a page template stays short.
   const tag = (key, cls, el = "span") => `<${el} class="${cls}" data-t="${key}"></${el}>`;
   const macros = {
-    faq: () => Array.from({ length: 12 }, (_, i) => `<details open><summary data-t="faq.${i + 1}.q"></summary><p data-t="faq.${i + 1}.a"></p></details>`).join("\n    "),
+    faq: () => Array.from({ length: faqCount }, (_, i) => `<details open><summary data-t="faq.${i + 1}.q"></summary><p data-t="faq.${i + 1}.a"></p></details>`).join("\n    "),
     tiles: (p, n) => Array.from({ length: +n }, (_, i) => `<div class="tile">${tag(`${p}.${i + 1}.t`, "t")}${tag(`${p}.${i + 1}.d`, "d")}</div>`).join("\n    "),
     rows: (p, n) => Array.from({ length: +n }, (_, i) => `<div>${tag(`${p}.${i + 1}.t`, "t")}${tag(`${p}.${i + 1}.d`, "d")}</div>`).join("\n    "),
     functions: (p, n) =>
@@ -161,7 +162,7 @@ function build() {
         graph.push({ "@type": "Product", name: "Peasyphone", description: stripTags(t("home.description")), brand: { "@id": `${ORIGIN}/#org` }, url, image: socialImage(code), offers: { "@type": "Offer", price: "5.00", priceCurrency: "EUR", url, priceSpecification: { "@type": "UnitPriceSpecification", price: "5.00", priceCurrency: "EUR", unitText: "MONTH" } } });
       }
       if (body.includes('data-t="faq.1.q"')) {
-        graph.push({ "@type": "FAQPage", mainEntity: Array.from({ length: 12 }, (_, i) => ({ "@type": "Question", name: stripTags(t(`faq.${i + 1}.q`)), acceptedAnswer: { "@type": "Answer", text: stripTags(t(`faq.${i + 1}.a`)) } })) });
+        graph.push({ "@type": "FAQPage", mainEntity: Array.from({ length: faqCount }, (_, i) => ({ "@type": "Question", name: stripTags(t(`faq.${i + 1}.q`)), acceptedAnswer: { "@type": "Answer", text: stripTags(t(`faq.${i + 1}.a`)) } })) });
       }
       const seo = [
         alternates,
