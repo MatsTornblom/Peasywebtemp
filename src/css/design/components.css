@@ -3,8 +3,8 @@
    Rules: buttons are 16px text on 12px 22px padding (header pills 14px); a section is a small green label, a
    centered heading outside the card, then the card; figures stand on the lower edge of a card. */
 
-/* text accent and focus ring */
-.accent { color: var(--green); }
+/* text accent (the "p" in peasy, large headings only) and focus ring */
+.accent { color: var(--lime); }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 8px; }
 
 /* buttons */

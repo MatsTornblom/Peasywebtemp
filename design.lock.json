@@ -1,9 +1,9 @@
 {
   "source": "Isak2004/peasyphone packages/design/src",
-  "commit": "deade0853828cd419eeccaa77b96bd254b6b066d",
+  "commit": "ed4d610257ca8f79f0ad9d6b0bb56cd9f2124726",
   "uncommittedChanges": false,
   "files": {
-    "tokens.css": "96d6ab94f26f90db8442c4dbc3ad07632c98c64489e8302cb2e8237f453669ee",
-    "components.css": "864dd52fcd358f9585eea5ce44192f7e1a202ae1a21212ba5cfdaf67cccd9935"
+    "tokens.css": "ead797e69e2d57b7626504c7168476bc33ba899a43d50c7bd6d2b67ca43ee873",
+    "components.css": "e26e912ef6ee5d283c830881d043d30e4f3c5b4a54c8ff4a88138998b50cad2d"
   }
 }
