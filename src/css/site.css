@@ -64,7 +64,7 @@ h1, h2, h3, p { margin: 0; }
 .checks .try { white-space: normal; max-width: 440px; line-height: 1.35; }
 .hero-spacer { flex: 1; }
 .hero-visual-d { position: relative; width: 350px; height: 415px; flex: none; }
-.hero-visual-d .family { position: absolute; left: -279px; top: 229px; width: 200px; height: auto; }
+.hero-visual-d .family { position: absolute; left: -328px; top: 243px; width: 272px; height: auto; }
 .hero-visual-m { display: none; }
 
 /* ---------- start page: cards ---------- */
